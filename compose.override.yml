@@ -81,6 +81,7 @@ services:
     # TODO: remove once coverage is done locally
     volumes:
       - ./backend/htmlcov:/app/backend/htmlcov
+      - ./backend/uploads:/app/backend/uploads
     environment:
       SMTP_HOST: "mailcatcher"
       SMTP_PORT: "1025"
@@ -128,6 +129,20 @@ services:
       - ./frontend/test-results:/app/frontend/test-results
     ports:
       - 9323:9323
+      
+  rgb-gbr-service:
+    build:
+      context: .
+      dockerfile: rgb_gbr_service/Dockerfile
+    ports:
+      - "8001:8001"
+
+  # paddle-ocr-service:
+  #   build:
+  #     context: .
+  #     dockerfile: paddle_ocr_service/Dockerfile
+  #   ports:
+  #     - "8002:8002"
 
 networks:
   traefik-public:

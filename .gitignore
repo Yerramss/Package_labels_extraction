@@ -5,3 +5,20 @@ node_modules/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Runtime uploads
+backend/uploads/images/*
+backend/uploads/videos/*
+
+# Preserve empty upload directories if needed
+!backend/uploads/images/.gitkeep
+!backend/uploads/videos/.gitkeep
