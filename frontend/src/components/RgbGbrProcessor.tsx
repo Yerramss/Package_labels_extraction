@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react"
 const RGB_GBR_SERVICE_URL = "http://localhost:8001"
 
 // Main FastAPI backend endpoint
-const BACKEND_API_URL = "http://localhost:8000/api/v1"
+const BACKEND_API_URL = `${import.meta.env.VITE_API_URL}/api/v1`
 
 export function RgbGbrProcessor() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
