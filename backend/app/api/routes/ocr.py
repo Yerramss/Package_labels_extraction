@@ -1,11 +1,12 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException,Form
 import httpx
+from app.core.config import settings
 
 router = APIRouter(prefix="/glm_OCR", tags=["glm_OCR"])
 
 # Backend is running inside Docker.
 # GLM-OCR service is running on your Mac host.
-GLM_OCR_SERVICE_URL = "http://host.docker.internal:8003/ocr/json"
+# GLM_OCR_SERVICE_URL = "http://host.docker.internal:8003/ocr/json"
 
 
 @router.post("/image-extract")
@@ -25,7 +26,7 @@ async def image_extract(file: UploadFile = File(...),prompt: str = Form("")):
         }
 
         async with httpx.AsyncClient(timeout=300.0) as client:
-            response = await client.post(GLM_OCR_SERVICE_URL, files=files,data=data)
+            response = await client.post(settings.GLM_OCR_SERVICE_URL, files=files,data=data)
 
         response.raise_for_status()
 

@@ -39,87 +39,6 @@ export function RgbGbrProcessor() {
     setRawPreviewUrl(previewUrl)
   }
 
-  // function drawOcrBoxes() {
-  //   const image = imageRef.current
-  //   const canvas = canvasRef.current
-
-  //   if (!image || !canvas) {
-  //     return
-  //   }
-
-  //   const ctx = canvas.getContext("2d")
-
-  //   if (!ctx) {
-  //     return
-  //   }
-
-  //   const displayWidth = image.clientWidth
-  //   const displayHeight = image.clientHeight
-
-  //   canvas.width = displayWidth
-  //   canvas.height = displayHeight
-
-  //   ctx.clearRect(0, 0, canvas.width, canvas.height)
-
-  //   const results = ocrJson?.json_result
-
-  //   if (!Array.isArray(results)) {
-  //     return
-  //   }
-
-  //   // GLM-OCR coordinates are usually normalized to 0-1000.
-  //   // So we convert them to the displayed image size.
-  //   const scaleX = displayWidth / 1000
-  //   const scaleY = displayHeight / 1000
-
-  //   results.forEach((item: any, index: number) => {
-  //     const polygon = item.polygon
-  //     const bbox = item.bbox_2d
-
-  //     ctx.lineWidth = 2
-  //     ctx.strokeStyle = "lime"
-  //     ctx.fillStyle = "rgba(0, 255, 0, 0.12)"
-
-  //     // Prefer polygon because it follows curved/tilted text regions better.
-  //     if (Array.isArray(polygon) && polygon.length > 0) {
-  //       ctx.beginPath()
-
-  //       polygon.forEach((point: number[], pointIndex: number) => {
-  //         const x = point[0] * scaleX
-  //         const y = point[1] * scaleY
-
-  //         if (pointIndex === 0) {
-  //           ctx.moveTo(x, y)
-  //         } else {
-  //           ctx.lineTo(x, y)
-  //         }
-  //       })
-
-  //       ctx.closePath()
-  //       ctx.fill()
-  //       ctx.stroke()
-  //     } else if (Array.isArray(bbox) && bbox.length === 4) {
-  //       // Fallback to normal rectangle bbox.
-  //       const [x1, y1, x2, y2] = bbox
-
-  //       ctx.strokeRect(
-  //         x1 * scaleX,
-  //         y1 * scaleY,
-  //         (x2 - x1) * scaleX,
-  //         (y2 - y1) * scaleY
-  //       )
-  //     }
-
-  //     // Draw index number near the region.
-  //     if (Array.isArray(bbox) && bbox.length === 4) {
-  //       const [x1, y1] = bbox
-
-  //       ctx.fillStyle = "lime"
-  //       ctx.font = "14px Arial"
-  //       ctx.fillText(String(index), x1 * scaleX + 4, y1 * scaleY + 16)
-  //     }
-  //   })
-  // }
   function drawOcrBoxes() {
   const image = imageRef.current
   const canvas = canvasRef.current
@@ -504,7 +423,7 @@ function handleCanvasClick(
             id="model-prompt"
             value={modelPrompt}
             onChange={(event) => setModelPrompt(event.target.value)}
-            placeholder="Example: Extract the best by date"
+            placeholder="Example: Extract the best by date "
             rows={5}
             style={{
               width: "100%",
@@ -532,7 +451,7 @@ function handleCanvasClick(
           flexWrap: "wrap",
         }}
       >
-        <button
+        {/* <button
           type="button"
           onClick={handleRgbToGbr}
           disabled={isProcessing}
@@ -544,17 +463,26 @@ function handleCanvasClick(
           }}
         >
           {isProcessing ? "Processing..." : "Convert RGB to GBR"}
-        </button>
+        </button> */}
 
         <button
           type="button"
           onClick={handleOcrExtraction}
           disabled={isProcessing}
           style={{
-            padding: "10px 18px",
+            padding: "12px 22px",
             borderRadius: "8px",
-            border: "none",
+            border: "1px solid #0f766e",
+            backgroundColor: isProcessing ? "#94a3b8" : "#0d9488",
+            color: "#ffffff",
+            fontSize: "15px",
+            fontWeight: 600,
+            boxShadow: isProcessing
+              ? "none"
+              : "0 3px 8px rgba(13, 148, 136, 0.30)",
             cursor: isProcessing ? "not-allowed" : "pointer",
+            opacity: isProcessing ? 0.7 : 1,
+            transition: "background-color 0.2s ease, box-shadow 0.2s ease",
           }}
         >
           {isProcessing ? "Processing..." : "OCR Image Text Extraction"}
