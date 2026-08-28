@@ -27,11 +27,11 @@ app = FastAPI(
 app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 
 # Set all CORS enabled origins
-if settings.all_cors_origins:
-    app.add_middleware(
+# if settings.all_cors_origins:
+app.add_middleware(
         CORSMiddleware,
-        allow_origins=settings.all_cors_origins,
-        allow_credentials=True,
+        allow_origins=["*"],#settings.all_cors_origins,
+        allow_credentials=False,
         allow_methods=["*"],
         allow_headers=["*"],
     )
