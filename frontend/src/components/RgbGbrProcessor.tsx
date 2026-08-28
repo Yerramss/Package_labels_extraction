@@ -470,16 +470,16 @@ function handleCanvasClick(
           onClick={handleOcrExtraction}
           disabled={isProcessing}
           style={{
-            padding: "12px 22px",
+            padding: "10px 15px",
             borderRadius: "8px",
-            border: "1px solid #0f766e",
-            backgroundColor: isProcessing ? "#94a3b8" : "#0d9488",
+            border: "1px solid #0f6f76",
+            backgroundColor: isProcessing ? "#808c9e" : "#abe0dc",
             color: "#ffffff",
-            fontSize: "15px",
+            fontSize: "12px",
             fontWeight: 600,
             boxShadow: isProcessing
               ? "none"
-              : "0 3px 8px rgba(13, 148, 136, 0.30)",
+              : "0 4px 10px rgba(70, 130, 180, 0.35)",
             cursor: isProcessing ? "not-allowed" : "pointer",
             opacity: isProcessing ? 0.7 : 1,
             transition: "background-color 0.2s ease, box-shadow 0.2s ease",
