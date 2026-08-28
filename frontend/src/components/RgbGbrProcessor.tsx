@@ -451,7 +451,7 @@ function handleCanvasClick(
           flexWrap: "wrap",
         }}
       >
-        {/* <button
+        <button
           type="button"
           onClick={handleRgbToGbr}
           disabled={isProcessing}
@@ -463,7 +463,7 @@ function handleCanvasClick(
           }}
         >
           {isProcessing ? "Processing..." : "Convert RGB to GBR"}
-        </button> */}
+        </button>
 
         <button
           type="button"
