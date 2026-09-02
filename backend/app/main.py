@@ -4,6 +4,10 @@ from fastapi.routing import APIRoute
 from starlette.middleware.cors import CORSMiddleware
 # static Files
 from fastapi.staticfiles import StaticFiles
+#lagg error logs
+import traceback
+from fastapi.responses import JSONResponse
+from starlette.requests import Request
 
 
 from app.api.main import api_router
@@ -22,6 +26,16 @@ app = FastAPI(
     openapi_url=f"{settings.API_V1_STR}/openapi.json",
     generate_unique_id_function=custom_generate_unique_id,
 )
+@app.exception_handler(Exception)
+async def debug_exception_handler(request: Request, exc: Exception):
+    return JSONResponse(
+        status_code=500,
+        content={
+            "error_type": type(exc).__name__,
+            "error": str(exc),
+            "traceback": traceback.format_exc(),
+        },
+    )
 
 #mounting image and file folders
 app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
