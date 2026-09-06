@@ -18,6 +18,7 @@ export function RgbGbrProcessor() {
 
   const imageRef = useRef<HTMLImageElement | null>(null)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
+  const fileInputRef = useRef<HTMLInputElement | null>(null)   // ← add this line
 
   function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0]
@@ -397,15 +398,38 @@ function handleCanvasClick(
 
   return (
     <div style={{ maxWidth: "1000px" }}>
-      <h2>Image Processing</h2>
+      <h2><b>OCR Image Processing Page</b></h2>
 
       <div style={{ marginTop: "20px" }}>
-        <input
+      {/* Hidden native input — still does all the real work */}
+      <input
+          ref={fileInputRef}
           type="file"
           accept="image/*"
           onChange={handleFileChange}
-        />
-      </div>
+          style={{ display: "none" }}
+      />
+      {/* Custom-styled trigger button */}
+        <button
+          type="button"
+          onClick={() => fileInputRef.current?.click()}
+          style={{
+            padding: "10px 18px",
+            borderRadius: "8px",
+            border: "1px solid #0f6f76",
+            backgroundColor: "#abe0dc",
+            color: "#0f6f76",
+            fontSize: "14px",
+            fontWeight: 600,
+            cursor: "pointer",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "8px",
+          }}
+        >
+          ⬆ Upload Image
+        </button>
+    </div>
 
       <div style={{ marginTop: "20px" }}>
           <label
